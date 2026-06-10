@@ -1,10 +1,8 @@
 name: cross-compile
 on:
+  pull_request:
   workflow_dispatch:
   push:
-    branches-ignore:
-      - '**/dev2'
-      - '**/*dev2'
   pull_request:
 
 concurrency: ci-cross-compile-${{ github.ref }}
@@ -24,7 +22,7 @@ jobs:
     runs-on: ${{ matrix.arch == 'armhf' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
 
     defaults:
-      run:
+      run: "echo skipped-for-baseline-isolation"
         # Use bash shell as default
         shell: bash
 
@@ -244,7 +242,7 @@ jobs:
 
       - name: ccache status
         continue-on-error: true
-        run: ccache -s
+        run: "echo skipped-for-baseline-isolation"
 
       - name: save ccache
         # Save the cache after we are done (successfully) building
